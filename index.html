@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MeowBot — русскоязычный Discord-бот: игровые новости, раздачи, автоматизация, голосовые комнаты, баннеры, мафия и другое.">
+  <meta name="theme-color" content="#18181a">
+  <title>MeowBot — функции Discord-бота</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #18181a;
+      --surface: #262629;
+      --surface-hover: #303034;
+      --border: #3b3b41;
+      --text: #f4f4f5;
+      --muted: #b0b0b8;
+      --accent: #ffb454;
+      --radius: 14px;
+      --radius-small: 10px;
+      --max-width: 1100px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+    }
+
+    .container {
+      width: min(100% - 2rem, var(--max-width));
+      margin-inline: auto;
+    }
+
+    .hero {
+      padding-block: 3.5rem 2rem;
+      text-align: center;
+    }
+
+    .logo {
+      margin: 0;
+      font-size: clamp(2.25rem, 6vw, 3.5rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-cat {
+      margin-right: 0.25rem;
+    }
+
+    .tagline {
+      max-width: 48rem;
+      margin: 0.75rem auto 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2.4vw, 1.35rem);
+    }
+
+    .nav {
+      margin-bottom: 3rem;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+      gap: 0.75rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .nav-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      height: 100%;
+      padding: 1rem 1.125rem;
+      background: var(--surface);
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      color: inherit;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-card:hover {
+      background: var(--surface-hover);
+      border-color: var(--border);
+    }
+
+    .nav-title {
+      font-weight: 700;
+    }
+
+    .nav-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .features {
+      display: grid;
+      gap: 1rem;
+      padding-bottom: 3rem;
+    }
+
+    .feature {
+      padding: 1.5rem;
+      background: var(--surface);
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      scroll-margin-top: 1.5rem;
+    }
+
+    .feature:target {
+      border-color: var(--accent);
+    }
+
+    .feature h2 {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0 0 0.25rem;
+      font-size: 1.35rem;
+      line-height: 1.25;
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .media-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1.25rem;
+      max-width: 820px;
+      margin-inline: auto;
+    }
+
+    .media-stack img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-small);
+    }
+
+    .footer {
+      padding-block: 1.5rem 2rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .footer p {
+      margin: 0;
+      font-weight: 600;
+    }
+
+    .to-top {
+      display: inline-block;
+      margin-top: 0.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+
+    .to-top:hover {
+      color: var(--text);
+      text-decoration: underline;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 720px) {
+      .feature {
+        padding: 1rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="hero container">
+    <h1 class="logo"><span class="logo-cat" aria-hidden="true">🐱</span>MeowBot</h1>
+    <p class="tagline">Русскоязычный бот для получения игровых новостей и раздач игр.</p>
+  </header>
+
+  <main class="container">
+    <nav class="nav" aria-label="Переход к функциям бота">
+      <ul class="nav-grid">
+        <li><a class="nav-card" href="#news"><span class="nav-title">📰 Новостные функции</span><span class="nav-desc">Игровые новости и скидки на игры.</span></a></li>
+        <li><a class="nav-card" href="#automation"><span class="nav-title">⚡ Автоматизация</span><span class="nav-desc">Автоветки, модерация, закреп, блоги.</span></a></li>
+        <li><a class="nav-card" href="#voice"><span class="nav-title">🎙️ Голосовые комнаты</span><span class="nav-desc">Приватные голосовые комнаты.</span></a></li>
+        <li><a class="nav-card" href="#banner"><span class="nav-title">🖼️ Баннер сервера</span><span class="nav-desc">Автосмена баннеров сервера.</span></a></li>
+        <li><a class="nav-card" href="#music"><span class="nav-title">🎵 Музыка</span><span class="nav-desc">Воспроизведение музыки в голосовых каналах.</span></a></li>
+        <li><a class="nav-card" href="#mafia"><span class="nav-title">🎩 Мафия</span><span class="nav-desc">Классическая игра в мафию.</span></a></li>
+        <li><a class="nav-card" href="#logs"><span class="nav-title">🧾 Логирование</span><span class="nav-desc">Логирование действий на сервере.</span></a></li>
+        <li><a class="nav-card" href="#tickets"><span class="nav-title">🎫 Тикеты BETA</span><span class="nav-desc">Универсальная система тикетов без лишнего.</span></a></li>
+        <li><a class="nav-card" href="#navigation"><span class="nav-title">🧭 Навигация BETA</span><span class="nav-desc">Настройки правил или информации вашего сервера.</span></a></li>
+        <li><a class="nav-card" href="#juniper"><span class="nav-title">✨ JuniperAI</span><span class="nav-desc">AI-помощник по документации (только Premium).</span></a></li>
+      </ul>
+    </nav>
+
+    <!-- Скриншоты внутри .media-stack идут сверху вниз; пропорции сохраняются автоматически. -->
+    <div class="features">
+      <section class="feature" id="news" aria-labelledby="news-title">
+        <div class="feature-copy">
+          <h2 id="news-title"><span aria-hidden="true">📰</span> Новостные функции</h2>
+          <p>Игровые новости и скидки на игры. Постяться не сразу, дайте им время...</p>
+        </div>
+        <div class="media-stack">
+          <img src="1_news.png" width="712" height="581" loading="lazy" decoding="async" alt="Новостной пост MeowBot о русском дубляже для Star Wars: Knights of the Old Republic.">
+          <img src="2_news.png" width="721" height="620" loading="lazy" decoding="async" alt="Новостной пост MeowBot о скидке 90% на Sid Meier's Civilization VI.">
+        </div>
+      </section>
+
+      <section class="feature" id="automation" aria-labelledby="automation-title">
+        <div class="feature-copy">
+          <h2 id="automation-title"><span aria-hidden="true">⚡</span> Автоматизация</h2>
+          <p>Автоветки, модерация, закреп, блоги.</p>
+        </div>
+        <div class="media-stack">
+          <img src="2.png" width="584" height="534" loading="lazy" decoding="async" alt="Настройки автоматизации MeowBot: автоветки, модерация, закреп и блоги.">
+        </div>
+      </section>
+
+      <section class="feature" id="voice" aria-labelledby="voice-title">
+        <div class="feature-copy">
+          <h2 id="voice-title"><span aria-hidden="true">🎙️</span> Голосовые комнаты</h2>
+          <p>Приватные голосовые комнаты. Полная кастомизация ваших приватов, начиная от кнопко и картинки - заканчивая аватаркой</p>
+        </div>
+        <div class="media-stack">
+          <img src="3_voice.png" width="681" height="357" loading="lazy" decoding="async" alt="Меню приватных голосовых комнат MeowBot.">
+          <img src="4_voice.png" width="711" height="640" loading="lazy" decoding="async" alt="Настройки личной голосовой комнаты: название, лимит участников и доступ.">
+        </div>
+      </section>
+
+      <section class="feature" id="banner" aria-labelledby="banner-title">
+        <div class="feature-copy">
+          <h2 id="banner-title"><span aria-hidden="true">🖼️</span> Баннер сервера</h2>
+          <p>Автосмена баннеров сервера с вашей статистикой ИЛИ смена ваших любых банеров раз в час для разнообразия.</p>
+        </div>
+        <div class="media-stack">
+          <img src="5_banner.png" width="586" height="714" loading="lazy" decoding="async" alt="Настройки баннера сервера в MeowBot.">
+        </div>
+      </section>
+
+      <section class="feature" id="music" aria-labelledby="music-title">
+        <div class="feature-copy">
+          <h2 id="music-title"><span aria-hidden="true">🎵</span> Музыка BETA</h2>
+          <p>Воспроизведение музыки в голосовых каналах.</p>
+        </div>
+        <div class="media-stack">
+          <img src="music.png" width="584" height="517" loading="lazy" decoding="async" alt="Музыкальный плеер MeowBot: воспроизведение трека «Грибы» и кнопки управления.">
+        </div>
+      </section>
+
+      <section class="feature" id="mafia" aria-labelledby="mafia-title">
+        <div class="feature-copy">
+          <h2 id="mafia-title"><span aria-hidden="true">🎩</span> Мафия</h2>
+          <p>Классическая игра в мафию.</p>
+        </div>
+        <div class="media-stack">
+          <img src="6_mafia.png" width="677" height="304" loading="lazy" decoding="async" alt="Главное меню игры «Мафия» в MeowBot.">
+          <img src="7_mafia.png" width="688" height="512" loading="lazy" decoding="async" alt="Лобби игры «Мафия»: роли, настройки и запуск игры.">
+        </div>
+      </section>
+
+      <section class="feature" id="logs" aria-labelledby="logs-title">
+        <div class="feature-copy">
+          <h2 id="logs-title"><span aria-hidden="true">🧾</span> Логирование</h2>
+          <p>Логирование действий на сервере.</p>
+        </div>
+        <div class="media-stack">
+          <img src="8_logs.png" width="694" height="364" loading="lazy" decoding="async" alt="Логи входов участников в голосовые каналы.">
+          <img src="9_logs.png" width="702" height="900" loading="lazy" decoding="async" alt="Логи действий на сервере: закреп сообщений, выход участников, создание каналов и изменение ролей.">
+        </div>
+      </section>
+
+      <section class="feature" id="tickets" aria-labelledby="tickets-title">
+        <div class="feature-copy">
+          <h2 id="tickets-title"><span aria-hidden="true">🎫</span> Тикеты BETA</h2>
+          <p>Универсальная система тикетов без лишнего. </p>
+        </div>
+        <div class="media-stack"> 
+          <img src="10_tickets.png" width="586" height="353" loading="lazy" decoding="async" alt="Меню тикетов MeowBot с кнопками создания билета и жалобы.">
+          <img src="11_tickets.png" width="505" height="399" loading="lazy" decoding="async" alt="Пример созданного тикета с обращением пользователя и кнопками управления.">
+          <img src="12_tickets.png" width="448" height="549" loading="lazy" decoding="async" alt="Карточка тикета с описанием жалобы и информацией о нарушителе.">
+        </div>
+      </section>
+
+      <section class="feature" id="navigation" aria-labelledby="navigation-title">
+        <div class="feature-copy">
+          <h2 id="navigation-title"><span aria-hidden="true">🧭</span> Навигация BETA</h2>
+          <p>Настройки правил или информации вашего сервера. Полная кастомизация картинок и текста</p>
+        </div>
+        <div class="media-stack">
+          <img src="navigation.png" width="592" height="344" loading="lazy" decoding="async" alt="Меню навигации по серверу с разделами «Правила сервера» и «Основные команды сервера».">
+        </div>
+      </section>
+
+      <section class="feature" id="juniper" aria-labelledby="juniper-title">
+        <div class="feature-copy">
+          <h2 id="juniper-title"><span aria-hidden="true">✨</span> JuniperAI</h2>
+          <p>AI-помощник по документации (только Premium).</p>
+        </div>
+        <div class="media-stack">
+          <img src="13_juniper.png" width="784" height="547" loading="lazy" decoding="async" alt="Чат с JuniperAI: ответы AI-помощника по командам и возможностям MeowBot.">
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer container">
+    <p>Возможны ошибки, отнеситесь с пониманием. 🤫💕</p>
+    <a class="to-top" href="#top">Наверх ↑</a>
+  </footer>
+</body>
+</html>
